@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quantum Trading Bot — Extended Whitepaper</title>
+  <style>
+    :root{
+      --bg:#071022; --card:#0f1724; --muted:#9fb0c9; --accent:#7ee787; --glass: rgba(255,255,255,0.03);
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; --maxw:1100px;
+    }
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#020417 0%, #071426 100%);color:#e6eef8}
+    .wrap{max-width:var(--maxw);margin:36px auto;padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;box-shadow:0 20px 60px rgba(2,6,23,0.7)}
+    header{display:flex;gap:18px;align-items:center}
+    .logo{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#072a1f,#0b3b2a);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent);font-size:22px}
+    h1{margin:0;font-size:26px}
+    .meta{color:var(--muted);font-size:13px;margin-top:6px}
+    nav.toc{margin-top:18px;padding:12px;background:rgba(255,255,255,0.02);border-radius:10px}
+    nav.toc ul{margin:0;padding:0 12px;list-style:none}
+    nav.toc a{color:var(--accent);text-decoration:none}
+    main{display:flex;gap:24px;margin-top:22px}
+    article{flex:1}
+    aside{width:320px;background:#071427;padding:16px;border-radius:10px}
+    section{margin-bottom:22px}
+    h2{color:#dff7e6;margin:6px 0}
+    p{color:#d6e6f6;line-height:1.6}
+    .muted{color:var(--muted)}
+    pre{background:#041324;padding:12px;border-radius:8px;overflow:auto;color:#bfe8c9}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{padding:8px;border-bottom:1px solid rgba(255,255,255,0.03);text-align:left;font-size:14px}
+    .download{display:inline-block;margin-top:12px;padding:10px 14px;border-radius:8px;border:1px solid rgba(126,231,135,0.12);color:var(--accent);text-decoration:none}
+    footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
+    @media(max-width:980px){main{flex-direction:column}aside{width:auto}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">QT</div>
+      <div>
+        <h1>Quantum Trading Bot — Extended Whitepaper</h1>
+        <div class="meta">Version 1.0 (Extended) • Last updated: September 17, 2025 • Author: Quantum / Croak Labs</div>
+      </div>
+    </header>
+
+    <nav class="toc">
+      <strong>Table of Contents</strong>
+      <ul>
+        <li><a href="#abstract">1. Abstract</a></li>
+        <li><a href="#introduction">2. Introduction</a></li>
+        <li><a href="#philosophy">3. Core Philosophy</a></li>
+        <li><a href="#market">4. Market Analysis</a></li>
+        <li><a href="#architecture">5. Technical Architecture</a></li>
+        <li><a href="#strategy">6. Strategy Framework (61k)</a></li>
+        <li><a href="#brain">7. Brain Memory Scoring</a></li>
+        <li><a href="#features">8. Advanced Features</a></li>
+        <li><a href="#risk">9. Risk Management</a></li>
+        <li><a href="#security">10. Security & Privacy</a></li>
+        <li><a href="#roadmap">11. Roadmap</a></li>
+        <li><a href="#usecases">12. Use Cases</a></li>
+        <li><a href="#tokenomics">13. Bot Economy (Optional Tokenomics)</a></li>
+        <li><a href="#community">14. Community & Governance</a></li>
+        <li><a href="#legal">15. Legal & Disclaimer</a></li>
+        <li><a href="#appendix">16. Appendix</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <article>
+
+        <section id="abstract">
+          <h2>1. Abstract</h2>
+          <p>
+            Quantum Trading Bot is a browser-first trading assistant designed to provide private, explainable, and adaptable algorithmic trading capabilities to retail traders,
+            researchers, and communities. The system centers on a comprehensive rule engine (the "61k strategy") and a persistent on-device learning module called the Brain Memory Scoring System.
+            Together with layered risk management and self-correcting meta-learning, the bot aims to provide transparent, resilient, and configurable trade guidance for crypto markets.
+          </p>
+          <p class="muted">Keywords: scalping, strategy engine, meta-learning, client-only, localStorage, trap detection, sentiment scanner.</p>
+        </section>
+
+        <section id="introduction">
+          <h2>2. Introduction</h2>
+          <p>
+            Algorithmic trading has matured, but many retail-focused tools remain opaque, centralized, or simplistic.
+            Quantum Trading Bot positions itself as a privacy-first, extensible platform that runs primarily on the user's browser—reducing trust requirements and increasing reproducibility.
+            The product is intended for learning, strategy research, and optional live execution (user-enabled via exchange APIs).
+          </p>
+        </section>
+
+        <section id="philosophy">
+          <h2>3. Core Philosophy</h2>
+          <ul>
+            <li><strong>Client-first & Privacy:</strong> Default operation without server dependencies.
+            Users control data; API keys are optional and never transmitted unless explicitly configured.</li>
+            <li><strong>Transparency:</strong> Strategy logic is viewable in the client; pseudocode and logs enable auditability.</li>
+            <li><strong>Adaptivity:</strong> The system learns from outcomes and adapts risk and selection behavior through the Brain Memory Score.</li>
+            <li><strong>Composability:</strong> A modular stack allows swapping data feeds, indicators, and execution connectors.</li>
+          </ul>
+        </section>
+
+        <section id="market">
+          <h2>4. Market Analysis</h2>
+          <p>
+            Market for retail trading tools continues to grow. Key gaps include opaque strategies ("closed-box" bots), centralized execution risks (custodial servers), and the lack of large strategy spaces that can generalize.
+            Quantum Trading Bot addresses these gaps by offering a large, combinatorial strategy space (61,000+ rule permutations), on-device persistence, and a research-friendly console for experimentation.
+          </p>
+        </section>
+
+        <section id="architecture">
+          <h2>5. Technical Architecture</h2>
+          <p class="muted">Overview of layers and components.</p>
+          <ol>
+            <li><strong>Data Feed Layer</strong> — Collects OHLCV, tick data, optional on-chain metrics, and sentiment signals (news, social volume). Supports public APIs, user-provided streams, or private proxies to bypass CORS.</li>
+            <li><strong>Preprocessor</strong> — Normalizes timeframes, computes indicators (EMA, SMA, RSI, MACD, VWAP-like), applies smoothing and resampling.</li>
+            <li><strong>Strategy Engine (61k)</strong> — Rule evaluator that generates trade candidates with confidence scores. Rules are composable and grouped into families (momentum, mean-reversion, breakout, trap-detection).</li>
+            <li><strong>Risk Manager</strong> — Position sizing, dynamic TP/SL, and drawdown guards. Different operational modes (Safe / Smart / Legendary) modify aggressiveness and risk limits.</li>
+            <li><strong>Memory & Scoring</strong> — Persistent brain memory stored via localStorage (or optional encrypted storage). Tracks trade outcomes and updates strategy weightings.
+            </li>
+            <li><strong>Execution Layer</strong> — Simulated execution by default. Optional live connectors for exchanges via API keys supplied by the user. Execution follows risk manager sizing and trade throttles.
+            </li>
+          </ol>
+
+          <h3>Modes of Operation</h3>
+          <p>
+            <strong>Safe Mode</strong> — Conservative filters, limited position size, tighter TP/SL. Ideal for low brain score or newcomers.
+          </p>
+          <p>
+            <strong>Smart Mode</strong> — Balanced risk, adaptive TP/SL, uses sentiment scanner selectively.
+          </p>
+          <p>
+            <strong>Legendary Mode</strong> — Maximum aggressiveness; intended for high brain score users or simulated stress-testing.
+          </p>
+        </section>
+
+        <section id="strategy">
+          <h2>6. Strategy Framework (61k Rules)</h2>
+          <p>
+            The 61k label denotes the approximate size of the rule-space produced by combining parametric families across indicators, timeframes, confirmation rules, and edge-case filters. Each rule is a compact IF → THEN structure with weight and confidence.
+          </p>
+
+          <h3>Rule Families</h3>
+          <ul>
+            <li><strong>Momentum Scalps</strong> — Short-duration trades keyed to fast EMA crosses + volume spikes.</li>
+            <li><strong>Mean Reversion</strong> — Re-entry on oversold/overbought after volatility contraction.</li>
+            <li><strong>Breakout Confirmation</strong> — Requires volume threshold + multi-timeframe confirmation.</li>
+            <li><strong>Trap Detection</strong> — Filters that detect false breakouts and liquidity hunts using wick structure and volume anomalies.</li>
+            <li><strong>Multi-Timeframe Confirmation</strong> — Combines signals across 1m, 5m, 15m, 1h to reduce noise.</li>
+          </ul>
+
+          <h3>Selection & Weighting</h3>
+          <p>
+            Candidate strategies are scored using a composite function: technical fit score, recent performance multiplier (from brain memory), risk compatibility, and sentiment overlay.
+            The highest scoring candidates above a minimum confidence enter the execution queue. Confidence-weighted position sizing is applied.
+          </p>
+
+        </section>
+
+        <section id="brain">
+          <h2>7. Brain Memory Scoring System</h2>
+          <p>
+            The Brain Memory Score is the core adaptive layer. It records outcomes for each strategy family and updates weights used by the engine. Key attributes stored per trade:
+          </p>
+          <table>
+            <thead><tr><th>Field</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td>timestamp</td><td>ISO time of trade open/close</td></tr>
+              <tr><td>strategyId</td><td>Identifier for rule family + variant</td></tr>
+              <tr><td>outcome</td><td>profitPct (positive/negative), duration, maxDrawdown</td></tr>
+              <tr><td>confidence</td><td>initial confidence assigned by engine</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Scoring Function (Example)</h3>
+          <pre>// simplified pseudo
+function computeScore(outcome){
+  const profitFactor = Math.tanh(outcome.profitPct / 0.05); // scales profits
+  const durationPenalty = Math.max(0, 1 - outcome.durationMins/120);
+  const riskPenalty = Math.exp(-outcome.riskTaken);
+  return profitFactor * durationPenalty * riskPenalty;
+}
+
+// update
+brain.weights[strategyId] = decay * brain.weights[strategyId] + learningRate * computeScore(outcome);
+</pre>
+
+          <p>
+            Scores are decayed over time to allow strategies to recover from past poor performance. The overall brainScore (aggregate) toggles operational mode thresholds.
+          </p>
+        </section>
+
+        <section id="features">
+          <h2>8. Advanced Features</h2>
+          <ul>
+            <li><strong>Sentiment Scanner (Layer 2)</strong> — Aggregates social volume and news headlines to bias or veto trades during strong sentiment events.</li>
+            <li><strong>Trap Detection Filter</strong> — Detects liquidity hunts using wick-to-body ratios and volume spikes across timeframes.</li>
+            <li><strong>Self-Correcting Meta-Learning</strong> — Periodically tests parameter variations in-simulation to learn effective step sizes for TP/SL and indicator thresholds.</li>
+            <li><strong>Multi-Timeframe Analyzer</strong> — Provides a heatmap of agreement across timeframes used for trade confirmation.</li>
+            <li><strong>Dynamic TP/SL Calculator</strong> — Uses local volatility (e.g., ATR) to set adaptive profit targets and stop losses for each candidate trade.</li>
+          </ul>
+        </section>
+
+        <section id="risk">
+          <h2>9. Risk Management</h2>
+          <p>
+            Risk management is enforced at multiple layers: strategy selection, position sizing, and portfolio-level drawdown caps. Default safe limits are conservative and adjustable.
+          </p>
+
+          <h3>Example Risk Rules</h3>
+          <table>
+            <thead><tr><th>Rule</th><th>Default</th></tr></thead>
+            <tbody>
+              <tr><td>Max risk per trade</td><td>1% of equity</td></tr>
+              <tr><td>Max concurrent positions</td><td>3</td></tr>
+              <tr><td>Daily loss limit</td><td>5% of equity (pause trading)</td></tr>
+              <tr><td>Max drawdown (global)</td><td>15% (requires manual reset)</td></tr>
+            </tbody>
+          </table>
+
+          <p>
+            Position sizing uses Kelly-like fraction adjusted by brainScore and confidence. Users can override defaults and select fixed sizing modes.
+          </p>
+        </section>
+
+        <section id="security">
+          <h2>10. Security & Privacy</h2>
+          <p>
+            By default, Quantum Trading Bot operates fully in the user's browser. Sensitive credentials are stored locally and encrypted if the user enables the optional secure storage feature.
+            For live trading, it is recommended to use API keys with limited permissions (e.g., trade-only, no withdrawals) and use exchange-specific IP or concurrency restrictions when supported.
+          </p>
+        </section>
+
+        <section id="roadmap">
+          <h2>11. Roadmap</h2>
+          <ol>
+            <li><strong>v1.0</strong> — Public console release with 61k integration, local memory scoring, simulated trades.</li>
+            <li><strong>v2.0</strong> — Sentiment Scanner Layer 2, Multi-Timeframe Analyzer, Trap Detection.</li>
+            <li><strong>v3.0</strong> — Self-correcting meta-learning & optional cloud-sync (Q4 2025 target).</li>
+            <li><strong>v4.0</strong> — CROAK BOT Legendary Mode: exchange integrations, marketplace for strategies.</li>
+            <li><strong>v5.0</strong> — AI Strategy Generator and model-assisted research tools.</li>
+          </ol>
+        </section>
+
+        <section id="usecases">
+          <h2>12. Use Cases</h2>
+          <p>Examples of how different users may adopt the system:</p>
+          <ul>
+            <li><strong>Beginners:</strong> Run simulation-only with Safe Mode to learn concepts without risking capital.</li>
+            <li><strong>Advanced Traders:</strong> Use Smart/Legendary modes with API execution and custom rule contributions.</li>
+            <li><strong>Researchers:</strong> Backtest large subsets of the 61k strategy-space to discover robust sub-families across market regimes.</li>
+            <li><strong>Communities:</strong> Share brain-score snapshots and curated strategies via a future strategy marketplace.</li>
+          </ul>
+        </section>
+
+        <section id="tokenomics">
+          <h2>13. Bot Economy — Optional Tokenomics</h2>
+          <p>
+            The bot does not require a token, but a future governance/utility token could enable features such as premium strategy access, staking for prioritized compute (if cloud features are introduced), or rewards for community strategy contributors.
+          </p>
+          <p class="muted">Example (conceptual): Total supply 1,000,000, Allocation: 60% community & rewards, 20% development, 10% partnerships, 10% treasury.</p>
+        </section>
+
+        <section id="community">
+          <h2>14. Community & Governance</h2>
+          <p>
+            We encourage open-source contributions and community auditing. A future governance model may incorporate token-based voting or reputation-weighted proposals for strategy merges and roadmap prioritization.
+          </p>
+        </section>
+
+        <section id="legal">
+          <h2>15. Legal & Risk Disclaimer</h2>
+          <p class="muted">
+            This document is for educational and research purposes only and does not constitute financial advice. Trading involves substantial risk. Quantum Trading Bot
+            and its authors accept no liability for losses. Users should test extensively in simulation before live deployment and consult legal/financial professionals when necessary.
+          </p>
+        </section>
+
+        <section id="appendix">
+          <h2>16. Appendix</h2>
+          <h3>16.1 Example Pseudo-Code: Strategy Selection</h3>
+          <pre>// simplified flow
+const candidates = strategyEngine.evaluateAll(data);
+const scored = candidates.map(c => ({...c, finalScore: combineScores(c)}));
+const filtered = scored.filter(s => s.finalScore > minConfidence);
+const selected = rankedPick(filtered, maxConcurrent);
+selected.forEach(s => executeTrade(s, riskManager.sizeFor(s)));
+</pre>
+
+          <h3>16.2 Example Trade Scenario</h3>
+          <p>
+            A momentum scalp on ETH-USDT: 1m EMA(8) crosses above EMA(21) with >2x average volume and 5m confirms uptrend; initial confidence 0.65, suggested position = 0.8% equity. TP = 0.9x ATR, SL = 0.5x ATR.
+          </p>
+
+          <h3>16.3 Glossary</h3>
+          <ul>
+            <li><strong>ATR:</strong> Average True Range — volatility measure used for dynamic stops.</li>
+            <li><strong>Brain Score:</strong> Aggregated adaptive metric representing historical performance.</li>
+            <li><strong>Trap:</strong> A false breakout that hunts liquidity before reversing.</li>
+          </ul>
+
+        </section>
+
+      </article>
+
+      <aside>
+        <h3>Quick Actions</h3>
+        <p class="muted">Use these after uploading the file to your server:</p>
+        <ul>
+          <li class="muted">• Rename to <code>whitepaper.html</code> and place in your public folder.</li>
+          <li class="muted">• Upload <code>whitepaper.pdf</code> (same folder) to enable embedded viewer & download.</li>
+          <li class="muted">• Link from navbar: <code>&lt;a href="/whitepaper.html"&gt;Whitepaper&lt;/a&gt;</code></li>
+        </ul>
+
+        <a class="download" href="whitepaper.pdf" target="_blank">⬇ Download Full Whitepaper (PDF)</a>
+
+        <hr />
+
+        <h4>Contact & Credits</h4>
+        <p class="muted">Quantum Trading Bot • Croak Labs<br/>Development & Research Team</p>
+
+        <hr />
+
+        <h4>Embed Preview</h4>
+        <p class="muted">If <code>whitepaper.pdf</code> is present, it will appear below.</p>
+        <iframe src="whitepaper.pdf" style="width:100%;height:320px;border-radius:8px;border:1px solid rgba(255,255,255,0.04)"></iframe>
+      </aside>
+    </main>
+
+    <footer>
+      © Quantum Trading Bot — For educational & experimental use only. Not financial advice.
+    </footer>
+  </div>
+</body>
+</html>
